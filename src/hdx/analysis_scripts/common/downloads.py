@@ -78,17 +78,17 @@ class Downloads:
         logger.info("Getting downloads from MixPanel")
         try:
             mixpanel_config = load_yaml(self.mixpanel_config_yaml)
-            api_secret = mixpanel_config["api_secret"]
+            username = mixpanel_config["service_account_username"]
+            secret = mixpanel_config["service_account_secret"]
             project_id = mixpanel_config["project_id"]
-            token = mixpanel_config["token"]
         except FileNotFoundError:
-            api_secret = getenv("MIXPANEL_API_SECRET")
+            username = getenv("MIXPANEL_SERVICE_ACCOUNT_USERNAME")
+            secret = getenv("MIXPANEL_SERVICE_ACCOUNT_SECRET")
             project_id = getenv("MIXPANEL_PROJECT_ID")
-            token = getenv("MIXPANEL_TOKEN")
         mputils = MixpanelUtils(
-            api_secret=api_secret,
+            service_account_username=username,
+            service_account_password=secret,
             project_id=project_id,
-            token=token,
         )
         start_date_str = start_date.strftime("%Y-%m-%d")
         end_date_str = end_date.strftime("%Y-%m-%d")
