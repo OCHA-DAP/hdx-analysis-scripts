@@ -43,15 +43,22 @@ hdx-analysis-scripts:
     user_agent: AnalysisScripts
 ```
 
-These scripts require Mixpanel account credentials to operate, for local development the following environment variables need to be set:
+These scripts require a Mixpanel service account to operate. For local development, either set
+the following environment variables:
 
 ```
-MIXPANEL_API_SECRET
+MIXPANEL_SERVICE_ACCOUNT_USERNAME
+MIXPANEL_SERVICE_ACCOUNT_SECRET
 MIXPANEL_PROJECT_ID
-MIXPANEL_TOKEN
 ```
 
-Mixpanel accounts for users authenticate by sending a login email to registered users on login request.
+or create `~/.mixpanel.yaml`:
+
+```yaml
+service_account_username: [USERNAME]
+service_account_secret: [SECRET]
+project_id: [PROJECT_ID]
+```
 
 ### Pre-commit
 

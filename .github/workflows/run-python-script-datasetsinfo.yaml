@@ -1,6 +1,6 @@
 # This workflow will install Python dependencies and run the script
 
-name: run_datasetsinfo
+name: Run datasets info
 
 on:
   workflow_dispatch: # add run button in github
@@ -26,9 +26,9 @@ jobs:
           HDX_KEY: ${{ secrets.HDX_BOT_SCRAPERS_API_TOKEN }}
           PREPREFIX: ${{ vars.HDX_USER_AGENT_PREPREFIX }}
           USER_AGENT: ${{ vars.USER_AGENT }}
-          MIXPANEL_API_SECRET: ${{ secrets.MIXPANEL_API_SECRET }}
+          MIXPANEL_SERVICE_ACCOUNT_USERNAME: ${{ secrets.MIXPANEL_SERVICE_ACCOUNT_USERNAME }}
+          MIXPANEL_SERVICE_ACCOUNT_SECRET: ${{ secrets.MIXPANEL_SERVICE_ACCOUNT_SECRET }}
           MIXPANEL_PROJECT_ID: ${{ secrets.MIXPANEL_PROJECT_ID }}
-          MIXPANEL_TOKEN: ${{ secrets.MIXPANEL_TOKEN }}
 
         # 'uv run' executes the command inside the environment created by 'uv sync'
         run: |
@@ -36,7 +36,7 @@ jobs:
 
       - name: Deploy 🚀
         if: always()
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: datasets_info
